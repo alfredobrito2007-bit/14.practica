@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #borde {
+            border: 2px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calcula nomina</h1>
+    <p></p>
+    <label for="sueldo">Sueldo actual</label><input type="number" name="" id="sueldo">
+    <label for="antiguedad">Anituguedad</label><input type="number" name="" id="antiguedad">
+    <button onclick="calculaNominaFormulario()">Calcula Nómina prompt</button>
+    <button onclick="calculaNomina()">Calcula Nómina Formulario</button>
+    <div id="borde">
+
+    </div>
+    <script>
+        function calculaNominaFormulario() {
+        let sueldo=document.getElementById("sueldo").value;
+        let antiguedad=document.getElementById("antiguedad").value;
+        let nuevoSueldo=calculaNominaGeneral(sueldo,antiguedad);
+        //alert (nuevoSueldo);     
+        document.getElementById("display").innerHTML="Nuevo Sueldo: " + nuevoSueldo
+        }
+
+        function calculaNominaGeneral(sueldo,antiguedad){
+        if (sueldo<500 && antiguedad>=10){
+            return sueldo *1.20;
+        }
+        if (sueldo<500 && antiguedad<10) {
+            return sueldo * 1.05;
+
+        }
+        if (sueldo<500 && antiguedad<10) {
+            return sueldo;
+        }
+        }
+
+        function calculaNomina(){
+
+        let s=prompt("Digame el sueldo actual");    
+        let a=prompt("Cuantos años lleva trabajando");
+        let nuevoSueldo = calculaNominaGeneral(s,a)
+        alert ("El nuevo sueldo es"+ nuevoSueldo)
+
+        }
+       
+    </script>
+</body>
+</html>
